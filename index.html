@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re:chord Official Site</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN","游明朝",serif;
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+  transition: filter 0.3s ease;
+}
+
+/* ===== ヘッダー ===== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+header img { height: 60px; cursor: pointer; }
+
+/* ===== ハンバーガー ===== */
+.hamburger {
+  width: 60px;
+  height: 3px;
+  background: white;
+  position: relative;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.hamburger::before, .hamburger::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s;
+}
+.hamburger::before { top: -10px; }
+.hamburger::after { top: 10px; }
+
+/* ===== ハンバーガー開閉アニメーション ===== */
+.hamburger.active {
+  background: transparent;
+}
+.hamburger.active::before {
+  transform: rotate(45deg) translate(5px,5px);
+}
+.hamburger.active::after {
+  transform: rotate(-45deg) translate(6px,-6px);
+}
+
+/* ===== サイドメニュー ===== */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.95));
+  padding-top: 100px;
+  transition: right 0.5s ease;
+  z-index: 200;
+  backdrop-filter: blur(10px);
+}
+.side-menu a {
+  display: block;
+  color: white;
+  font-size: 1.5em;
+  text-decoration: none;
+  margin: 20px 0;
+  padding-left: 30px;
+  transition: color 0.3s, transform 0.3s;
+}
+.side-menu a:hover {
+  color: #7FDBFF;
+  transform: translateX(10px);
+}
+
+/* ===== サイドメニュー開閉 ===== */
+.side-menu.open { right: 0; }
+
+/* ===== 背景を暗くする ===== */
+body.menu-open { filter: brightness(0.6); }
+
+/* ===== HERO ===== */
+.hero {
+  margin-top: 100px;
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.3em;
+  line-height: 1.8em;
+}
+
+/* ===== 光アニメーション背景 ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 100px;
+  min-height: 700px;
+  overflow: hidden;
+}
+.slider::before, .slider::after, .slider .glow1, .slider .glow2, .slider .glow3 {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index:0;
+}
+.slider::before { width: 400px; height: 400px; background: rgba(255,255,255,0.05); top:10%; left:15%; animation: glowMove 25s linear infinite; }
+.slider::after { width: 600px; height: 600px; background: rgba(255,255,255,0.03); top:50%; left:70%; animation: glowMove2 30s linear infinite; }
+.slider .glow1 { width: 300px; height: 300px; background: rgba(255,255,255,0.07); top:30%; left:40%; animation: glowMove3 28s linear infinite; }
+.slider .glow2 { width: 200px; height: 200px; background: rgba(255,255,255,0.06); top:70%; left:20%; animation: glowMove 35s linear infinite; }
+.slider .glow3 { width: 500px; height: 500px; background: rgba(255,255,255,0.04); top:20%; left:60%; animation: glowMove2 40s linear infinite; }
+
+@keyframes glowMove {0% { transform: translate(0,0) scale(1);} 50% { transform: translate(50px,30px) scale(1.2);} 100% { transform: translate(0,0) scale(1);} }
+@keyframes glowMove2 {0% { transform: translate(0,0) scale(1);} 50% { transform: translate(-60px,20px) scale(1.1);} 100% { transform: translate(0,0) scale(1);} }
+@keyframes glowMove3 {0% { transform: translate(0,0) scale(1);} 50% { transform: translate(30px,-50px) scale(1.15);} 100% { transform: translate(0,0) scale(1);} }
+
+/* ===== スライダー ===== */
+.slides { position: relative; height: 100%; z-index:1; }
+.member { position: absolute; top:0; left:100%; width:100%; text-align:center; opacity:0; transition: all 1s ease; min-height:700px; }
+.member.active { left:0; opacity:1; z-index:2; }
+.member img.full, .member img.bust { border-radius:10px; object-fit:contain; max-width:90%; height:auto; transition: transform 0.5s ease; }
+.member:hover img.full, .member:hover img.bust { transform: scale(1.03); }
+.member h2 { margin: 20px 0 10px; font-size:2em; background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.member p.roman { font-family: 'Brush Script MT', cursive; font-size:1.3em; color:#ccc; margin-bottom:30px; }
+.member:nth-child(1) h2 { background: linear-gradient(90deg,#7FDBFF,#FFB6C1); }
+.member:nth-child(2) h2 { background: linear-gradient(90deg,#FF0000,#FF0000); }
+.member:nth-child(3) h2 { background: linear-gradient(90deg,#FF0000,#007AFF); }
+.member:nth-child(4) h2 { background: linear-gradient(90deg,#34C759,#34C759); }
+.member:nth-child(5) h2 { background: linear-gradient(90deg,#00FFFF,#00FFFF); }
+.member:nth-child(6) h2 { background: linear-gradient(90deg,#B57EDC,#B57EDC); }
+
+button.prev, button.next { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.2); border:none; color:white; font-size:2rem; padding:10px 18px; cursor:pointer; border-radius:8px; z-index:3; }
+button.prev { left:20px; } button.next { right:20px; } button.prev:hover, button.next:hover { background: rgba(255,255,255,0.5); }
+
+.dots { text-align:center; margin-top:20px; z-index:3; }
+.dot { display:inline-block; width:12px; height:12px; margin:0 5px; background-color: rgba(255,255,255,0.4); border-radius:50%; cursor:pointer; transition: background 0.3s; }
+.dot.active { background-color:white; }
+
+@media(max-width:768px){ .member img.full { width:90%; } .member img.bust { width:70%; } .member h2 { font-size:1.6em; } button.prev, button.next { font-size:1.5rem; } }
+</style>
+</head>
+
+<body>
+<header>
+  <img src="logo.png" alt="Re:chord Logo">
+  <div class="hamburger" id="hamburger"></div>
+</header>
+
+<!-- サイドメニュー -->
+<div class="side-menu" id="sideMenu">
+  <a href="#top">Top</a>
+  <a href="#profile">Profile</a>
+  <a href="#music">Music</a>
+  <a href="#sns">SNS</a>
+</div>
+
+<div class="hero" id="top">
+  <h1>6人組歌い手グループ「Re:chord」</h1>
+  <p>一度はバラバラになった音、個性たちが再び“和音”として響き合う――</p>
+</div>
+
+<div class="slider">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="glow3"></div>
+  <div class="slides">
+   
+  <div class="slides">
+    <!-- 1人目 沙糸 -->
+    <div class="member active">
+      <img class="full" src="https://www.dropbox.com/scl/fi/99go32ftwapft60g81uwp/2025-11-04-18-50-17.jpg?rlkey=vcpam7zclvsxiyw6bgylm22q0&st=cwzos4qp&dl=0&raw=1" alt="沙糸 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/4cppiqbnjt5u6godicsuw/2025-11-04-18-50-49.jpg?rlkey=1z8lspl3nzv577l0agbduh7u3&st=uiwd613g&dl=0&raw=1" alt="沙糸 アップ">
+      <h2>沙糸</h2>
+      <p class="roman">Saito</p>
+    </div>
+    <!-- 以下同じ形式で2～6人目を追加 -->
+    <div class="member">
+      <img class="full" src="https://www.dropbox.com/scl/fi/2mmylvxbhxbi57juuyven/2025-11-04-18-52-23.jpg?rlkey=lq9pwqksthbrfhynkml7zi36h&st=b7gi5p9z&dl=0&raw=1" alt="西園寺 輝琉 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/ouj7gddz1y0igv6wwmsyd/2025-11-04-18-52-29.jpg?rlkey=nugrd3edrvhwui2a43jdqxarl&st=xpj4rib9&dl=0&raw=1" alt="西園寺 輝琉 アップ">
+      <h2>西園寺 輝琉</h2>
+      <p class="roman">Kiryu Saionji</p>
+    </div>
+    <div class="member">
+      <img class="full" src="https://www.dropbox.com/scl/fi/tqcjjmdb09ojg1nry18e8/2025-11-04-18-54-12.jpg?rlkey=vkq1bphib3cix1aljftyi4g90&st=8v5u2bii&dl=0&raw=1" alt="ロマン 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/tjatyjlf30v5ghu2ekw7i/2025-11-04-18-54-19.jpg?rlkey=15nx5qd9sao0a6dgfb6p26nmg&st=mk0f6xgn&dl=0&raw=1" alt="ロマン アップ">
+      <h2>ロマン</h2>
+      <p class="roman">Roman</p>
+    </div>
+    <div class="member">
+      <img class="full" src="https://www.dropbox.com/scl/fi/elqar5wj8m3nia1tz4m18/2025-11-04-18-54-27.jpg?rlkey=cvampw7j8d1bqtdivk0dxp0wq&st=ew7vg0fe&dl=0&raw=1" alt="山口 美紘 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/xt787zeoob3ds530muq9s/2025-11-04-18-54-31.jpg?rlkey=6988djdz8qmanlnga45miufee&st=8q8lkxjo&dl=0&raw=1" alt="山口 美紘 アップ">
+      <h2>山口 美紘</h2>
+      <p class="roman">Mihiro Yamaguti</p>
+    </div>
+    <div class="member">
+      <img class="full" src="https://www.dropbox.com/scl/fi/fugtrrfl84ncftc40eh5t/2025-11-04-18-54-41.jpg?rlkey=x583w7r1jqbuy4uosfjohyacb&st=upquh4xc&dl=0&raw=1" alt="橘 零 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/u0v3qi0zdl3oae4vy802y/2025-11-04-18-54-45.jpg?rlkey=n9mdk6xwma1iilzj8s31tocnz&st=34lfhg2x&dl=0&raw=1" alt="橘 零 アップ">
+      <h2>橘 零</h2>
+      <p class="roman">Rei Tachibana</p>
+    </div>
+    <div class="member">
+      <img class="full" src="https://www.dropbox.com/scl/fi/8egi2x5thxr47onoiwqv6/2025-11-04-18-54-52.jpg?rlkey=kw9xnxwjbh936xt3zdbnbd6us&st=zlgq9a6k&dl=0&raw=1" alt="雨宮 光 全身">
+      <img class="bust" src="https://www.dropbox.com/scl/fi/ey9du0sr76l4xz1m5jeio/2025-11-04-18-54-56.jpg?rlkey=0xfqtz38nm8ugwmojrd73fybt&st=p56zyf5q&dl=0&raw=1" alt="雨宮 光 アップ">
+      <h2>雨宮 光</h2>
+      <p class="roman">Hikari Amemiya</p>
+    </div>
+  </div>
+
+  <button class="prev">◀</button>
+  <button class="next">▶</button>
+  <div class="dots"></div>
+</div>
+
+<script>
+let currentIndex=0;
+const members=document.querySelectorAll('.member');
+const total=members.length;
+const dotsContainer=document.querySelector('.dots');
+
+for(let i=0;i<total;i++){
+  const dot=document.createElement('span');
+  dot.classList.add('dot');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click',()=>moveTo(i));
+  dotsContainer.appendChild(dot);
+}
+const dots=document.querySelectorAll('.dot');
+
+function updateSlides(){
+  members.forEach((m,i)=>{
+    if(i===currentIndex){
+      m.classList.add('active');
+      m.style.left='0';
+    } else {
+      m.classList.remove('active');
+      m.style.left='100%';
+    }
+  });
+  dots.forEach((d,i)=> d.classList.toggle('active',i===currentIndex));
+}
+
+function moveTo(index){
+  currentIndex=(index+total)%total;
+  updateSlides();
+}
+
+document.querySelector('.next').addEventListener('click',()=> moveTo(currentIndex+1));
+document.querySelector('.prev').addEventListener('click',()=> moveTo(currentIndex-1));
+
+setInterval(()=> moveTo(currentIndex+1),6000);
+</script>
+</body>
+</html>
+
+  </div>
+  <button class="prev">◀</button>
+  <button class="next">▶</button>
+  <div class="dots"></div>
+</div>
+
+<div id="profile" style="height:600px; text-align:center; padding:50px;">
+  <h2>Profile</h2>
+</div>
+<div id="music" style="height:600px; text-align:center; padding:50px;">
+  <h2>Music</h2>
+</div>
+<div id="sns" style="height:600px; text-align:center; padding:50px;">
+  <h2>SNS</h2>
+</div>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const sideMenu = document.getElementById('sideMenu');
+hamburger.addEventListener('click', ()=>{
+  sideMenu.classList.toggle('open');
+  hamburger.classList.toggle('active');
+  document.body.classList.toggle('menu-open');
+});
+
+/* ===== スライダー ===== */
+let currentIndex=0;
+const members=document.querySelectorAll('.member');
+const total=members.length;
+const dotsContainer=document.querySelector('.dots');
+for(let i=0;i<total;i++){
+  const dot=document.createElement('span');
+  dot.classList.add('dot');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click',()=>moveTo(i));
+  dotsContainer.appendChild(dot);
+}
+const dots=document.querySelectorAll('.dot');
+
+function updateSlides(){
+  members.forEach((m,i)=>{
+    if(i===currentIndex){
+      m.classList.add('active');
+      m.style.left='0';
+    } else {
+      m.classList.remove('active');
+      m.style.left='100%';
+    }
+  });
+  dots.forEach((d,i)=> d.classList.toggle('active',i===currentIndex));
+}
+function moveTo(index){
+  currentIndex=(index+total)%total;
+  updateSlides();
+}
+document.querySelector('.next').addEventListener('click',()=> moveTo(currentIndex+1));
+document.querySelector('.prev').addEventListener('click',()=> moveTo(currentIndex-1));
+setInterval(()=> moveTo(currentIndex+1),6000);
+</script>
+</body>
+</html>
